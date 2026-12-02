@@ -8,7 +8,7 @@ Componenti condivisi della suite Deck (TestDeck, LaraDeck, AgentDeck).
 | `DeckProcess` | `ProcessRunner` (posix_spawn, process group, `AsyncStream<ProcessEvent>`, stop, timeout), `LineSplitter`, `RuntimeResolver` (login shell env, override) | LaraDeck `ProcessManager` (terminazione), `RuntimeResolver` |
 | `DeckGit` | `GitService.snapshot`: root, branch, SHA, file modificati (sola lettura) | LaraDeck `GitRepositoryService` |
 
-Per ora è usato solo da TestDeck. LaraDeck e AgentDeck non dipendono da DeckKit.
+Usato da TestDeck (tutti i moduli) e da LaraDeck (`DeckGit`, per il branch nella dashboard). AgentDeck non dipende da DeckKit.
 
 ```sh
 swift build

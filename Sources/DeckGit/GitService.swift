@@ -55,9 +55,13 @@ public struct GitService: Sendable {
                            sha: (await sha)?.trimmed.nilIfEmpty, changes: changes)
     }
 
-    /// Current branch (or short SHA when detached), like LaraDeck's `currentBranch(at:)`.
+    /// Current branch (or short SHA when detached), nil when `path` is not inside a work tree
+    /// or the repository has no commits. Cheaper than `snapshot(at:)`: it doesn't run `git status`.
     public func currentRef(at path: String) async -> String? {
-        await snapshot(at: path)?.displayRef
+        if let branch = await run(["symbolic-ref", "--quiet", "--short", "HEAD"], in: path)?.trimmed.nilIfEmpty {
+            return branch
+        }
+        return await run(["rev-parse", "--verify", "--quiet", "--short", "HEAD"], in: path)?.trimmed.nilIfEmpty
     }
 
     private func run(_ arguments: [String], in directory: String) async -> String? {

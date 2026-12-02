@@ -92,6 +92,25 @@ private final class TempRepo {
         #expect(snap.displayRef == String(head.prefix(7)))
     }
 
+    @Test func currentRefShowsBranchOrShortSHA() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("nogit-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        #expect(await service.currentRef(at: dir.path) == nil)
+
+        let repo = try await TempRepo()
+        #expect(await service.currentRef(at: repo.path) == "main")
+
+        try repo.write("app/x.php")
+        try await repo.git("add", ".")
+        try await repo.git("commit", "-q", "-m", "init")
+        #expect(await service.currentRef(at: repo.path + "/app") == "main")
+
+        let short = try await repo.git("rev-parse", "--short", "HEAD")
+        try await repo.git("checkout", "-q", "--detach")
+        #expect(await service.currentRef(at: repo.path) == short)
+    }
+
     @Test func parsesPorcelainEdgeCases() {
         let text = " M a.txt\0MM b.txt\0R  new.txt\0old.txt\0?? dir/z\0UU conflict.txt\0 D gone.txt\0"
         let changes = GitService.parsePorcelain(text)
