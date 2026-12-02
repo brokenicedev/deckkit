@@ -74,8 +74,9 @@ public struct NoticeBanner: View {
                 .font(.callout)
                 .foregroundStyle(foreground)
                 .textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
+                // Flexible width instead of fixedSize(vertical) + Spacer: with long, wrapping
+                // messages that combination made SwiftUI's layout never settle (blank window).
+                .frame(maxWidth: .infinity, alignment: .leading)
             if let onDismiss {
                 Button(action: onDismiss) {
                     Image(systemName: "xmark.circle.fill")
