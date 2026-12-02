@@ -1,0 +1,16 @@
+# DeckKit
+
+Componenti condivisi della suite Deck (TestDeck, LaraDeck, AgentDeck).
+
+| Modulo | Contenuto | Origine |
+|---|---|---|
+| `DeckDesign` | Temi, token, componenti SwiftUI, colori degli stati di esecuzione | LaraDeck `UI/Theme`, `UI/Components`, `UI/Logs/LogPanel.swift`; AgentDeck `StatTile`, `SectionCard` |
+| `DeckProcess` | `ProcessRunner` (posix_spawn, process group, `AsyncStream<ProcessEvent>`, stop, timeout), `LineSplitter`, `RuntimeResolver` (login shell env, override) | LaraDeck `ProcessManager` (terminazione), `RuntimeResolver` |
+| `DeckGit` | `GitService.snapshot`: root, branch, SHA, file modificati (sola lettura) | LaraDeck `GitRepositoryService` |
+
+Per ora è usato solo da TestDeck. LaraDeck e AgentDeck non dipendono da DeckKit.
+
+```sh
+swift build
+swift test
+```
