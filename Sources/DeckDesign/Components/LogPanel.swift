@@ -1,4 +1,5 @@
 import AppKit
+import DeckLocalization
 import SwiftUI
 
 /// Colors of the docked bottom panel, taken from the active theme.
@@ -30,7 +31,7 @@ public struct LogPanel<Accessory: View, Content: View>: View {
     @AppStorage private var collapsed: Bool
     @State private var dragStartHeight: Double?
 
-    public init(title: String = "Logs", storageKey: String = "logPanel", onClear: (() -> Void)? = nil,
+    public init(title: String = tr("Logs"), storageKey: String = "logPanel", onClear: (() -> Void)? = nil,
                 @ViewBuilder accessory: @escaping () -> Accessory = { EmptyView() },
                 @ViewBuilder content: @escaping () -> Content) {
         self.title = title
@@ -67,7 +68,7 @@ public struct LogPanel<Accessory: View, Content: View>: View {
                     .frame(width: 14)
             }
             .buttonStyle(.plain)
-            .help(collapsed ? "Show \(title)" : "Hide \(title)")
+            .help(collapsed ? tr("Show {1}", title) : tr("Hide {1}", title))
 
             Text(title)
                 .font(.system(size: 12, weight: .semibold))
@@ -78,7 +79,7 @@ public struct LogPanel<Accessory: View, Content: View>: View {
             Spacer()
 
             if let onClear, !collapsed {
-                Button("Clear", action: onClear)
+                Button(tr("Clear"), action: onClear)
                     .buttonStyle(.plain)
                     .font(.system(size: 12))
                     .foregroundStyle(LogPanelStyle.secondary)
@@ -120,7 +121,7 @@ public struct LogTextView: View {
     public let text: String
     public var placeholder: String
 
-    public init(text: String, placeholder: String = "No output yet.") {
+    public init(text: String, placeholder: String = tr("No output yet.")) {
         self.text = text
         self.placeholder = placeholder
     }

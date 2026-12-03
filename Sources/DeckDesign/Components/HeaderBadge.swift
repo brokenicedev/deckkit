@@ -1,3 +1,4 @@
+import DeckLocalization
 import SwiftUI
 
 /// Small capsule used for tags next to a title (environment, git branch, framework version):
@@ -47,7 +48,7 @@ public struct GitBranchBadge: View {
 
     public var body: some View {
         HeaderBadge(dirty ? "\(branch) •" : branch, systemImage: "arrow.triangle.branch")
-            .help(dirty ? "Current git branch (uncommitted changes)" : "Current git branch")
-            .accessibilityLabel(dirty ? "Git branch \(branch), with uncommitted changes" : "Git branch \(branch)")
+            .help(dirty ? tr("Current git branch (uncommitted changes)") : tr("Current git branch"))
+            .accessibilityLabel(dirty ? tr("Git branch {1}, with uncommitted changes", branch) : tr("Git branch {1}", branch))
     }
 }

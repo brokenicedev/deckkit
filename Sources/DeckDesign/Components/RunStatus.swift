@@ -1,3 +1,4 @@
+import DeckLocalization
 import SwiftUI
 
 /// Visual vocabulary for the state of a test or of a run. Domain types (e.g. TestDeckKit's
@@ -12,16 +13,16 @@ public enum RunStatus: String, CaseIterable, Sendable {
 
     public var label: String {
         switch self {
-        case .notRun: "Not executed"
-        case .queued: "Queued"
-        case .running: "Running"
-        case .passed: "Passed"
-        case .failed: "Failed"
-        case .error: "Error"
-        case .skipped: "Skipped"
-        case .incomplete: "Incomplete"
-        case .risky: "Risky"
-        case .cancelled: "Cancelled"
+        case .notRun: tr("Not executed")
+        case .queued: tr("Queued")
+        case .running: tr("Running")
+        case .passed: tr("Passed")
+        case .failed: tr("Failed")
+        case .error: tr("Error")
+        case .skipped: tr("Skipped")
+        case .incomplete: tr("Incomplete")
+        case .risky: tr("Risky")
+        case .cancelled: tr("Cancelled")
         }
     }
 

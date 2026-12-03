@@ -1,3 +1,4 @@
+import DeckLocalization
 import SwiftUI
 
 /// Settings → Appearance: pick the app-wide theme, or follow the OS (Snowflake / Snowflake Light).
@@ -10,7 +11,7 @@ public struct ThemeSettingsView: View {
 
         Form {
             Section {
-                Toggle("Sync with OS", isOn: $store.syncWithSystem)
+                Toggle(tr("Sync with OS"), isOn: $store.syncWithSystem)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
                     ForEach(DeckTheme.all) { theme in
                         ThemeCard(theme: theme, selected: store.theme.name == theme.name)
@@ -20,11 +21,11 @@ public struct ThemeSettingsView: View {
                     }
                 }
                 .opacity(store.syncWithSystem ? 0.5 : 1)
-                Toggle("Animated background", isOn: $store.animatedBackground)
+                Toggle(tr("Animated background"), isOn: $store.animatedBackground)
             } header: {
-                Text("Theme")
+                Text(tr("Theme"))
             } footer: {
-                Text("“Sync with OS” uses Snowflake Light in light mode and Snowflake in dark mode. Picking a theme turns it off.")
+                Text(tr("“Sync with OS” uses Snowflake Light in light mode and Snowflake in dark mode. Picking a theme turns it off."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -1,4 +1,5 @@
 import AppKit
+import DeckLocalization
 import SwiftUI
 
 /// Soft status banner (warning / error / info / success). Ported from LaraDeck.
@@ -81,7 +82,7 @@ public struct NoticeBanner: View {
                 }
                 .buttonStyle(.borderless)
                 .foregroundStyle(.secondary)
-                .help("Dismiss")
+                .help(tr("Dismiss"))
             }
         }
         .padding(12)
@@ -117,6 +118,6 @@ public struct PathLinkButton: View {
                 .multilineTextAlignment(.leading)
         }
         .buttonStyle(.plain)
-        .help("Open Folder")
+        .help(tr("Open Folder"))
     }
 }

@@ -1,3 +1,4 @@
+import DeckLocalization
 import SwiftUI
 
 /// Filter as a capsule chip that opens a menu. Shows the current value; tinted with the accent
@@ -32,7 +33,7 @@ public struct FilterMenu<Value: Hashable>: View {
             .labelsHidden()
             if isActive {
                 Divider()
-                Button("Reset") { selection = defaultValue }
+                Button(tr("Reset")) { selection = defaultValue }
             }
         } label: {
             HStack(spacing: 5) {

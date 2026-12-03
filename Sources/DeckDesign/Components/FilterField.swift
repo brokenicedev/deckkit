@@ -1,4 +1,5 @@
 import AppKit
+import DeckLocalization
 import SwiftUI
 
 /// Compact search field for filtering a list in place (magnifying glass + clear button),
@@ -29,7 +30,7 @@ public struct FilterField: View {
                         .foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain)
-                .help("Clear")
+                .help(tr("Clear"))
             }
         }
         .padding(.horizontal, 9)
