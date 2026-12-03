@@ -16,6 +16,8 @@ let kitItalianStrings: [String: String] = [
     "Failed": "Fallito",
     "Git branch {1}": "Branch git {1}",
     "Git branch {1}, with uncommitted changes": "Branch git {1}, con modifiche non committate",
+    "{1} Help": "Guida di {1}",
+    "Help for this section (⌘?)": "Guida di questa sezione (⌘?)",
     "Hide {1}": "Nascondi {1}",
     "Incomplete": "Incompleto",
     "Logs": "Log",
