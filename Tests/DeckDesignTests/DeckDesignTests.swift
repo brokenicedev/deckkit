@@ -28,8 +28,15 @@ import Testing
 }
 
 @Suite struct DeckThemeTests {
-    @Test func hasTheSevenLaradeckThemes() {
-        #expect(DeckTheme.all.map(\.name) == ["Snowflake", "Snowflake Light", "Midnight", "Daylight", "Hackerman", "Artisan", "Vishal"])
+    @Test func hasDeckSuiteThemesIncludingCopyDeck() {
+        #expect(DeckTheme.all.map(\.name) == [
+            "CopyDeck", "CopyDeck Light", "Snowflake", "Snowflake Light", "Midnight", "Daylight", "Hackerman", "Artisan", "Vishal",
+        ])
+    }
+
+    @Test func syncUsesSelectedFamilyNotOnlySnowflake() {
+        #expect(DeckTheme.synced(family: "CopyDeck", systemIsDark: true).name == "CopyDeck")
+        #expect(DeckTheme.synced(family: "CopyDeck", systemIsDark: false).name == "CopyDeck Light")
     }
 
     @Test func lookupIsCaseInsensitiveAndFallsBackToSnowflake() {
@@ -60,13 +67,14 @@ import Testing
         #expect(["Snowflake", "Snowflake Light"].contains(store.theme.name))
     }
 
-    @Test func selectingAThemeDisablesSyncAndPersists() {
+    @Test func selectingAThemeKeepsSyncAndPersistsFamily() {
         let defaults = makeDefaults()
         let store = DeckThemeStore(defaults: defaults)
-        store.select(.hackerman)
-        #expect(!store.syncWithSystem)
-        #expect(store.theme.name == "Hackerman")
-        #expect(DeckThemeStore(defaults: defaults).theme.name == "Hackerman")
+        store.syncWithSystem = true
+        store.select(.copyDeck)
+        #expect(store.syncWithSystem)
+        #expect(store.themeFamilyKey == "CopyDeck")
+        #expect(DeckThemeStore(defaults: defaults).themeFamilyKey == "CopyDeck")
     }
 }
 

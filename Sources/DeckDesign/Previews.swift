@@ -90,5 +90,9 @@ public struct DeckDesignGallery: View {
 }
 
 #Preview("Theme settings") {
-    ThemeSettingsView().frame(width: 600, height: 400)
+    Form {
+        Section { ThemeSettingsView() }
+    }
+    .formStyle(.grouped)
+    .frame(width: 600, height: 400)
 }

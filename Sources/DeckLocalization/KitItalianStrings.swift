@@ -4,8 +4,8 @@
 // App strings do not belong here: each app registers its own with `Localization.register`.
 
 let kitItalianStrings: [String: String] = [
-    "“Sync with OS” uses Snowflake Light in light mode and Snowflake in dark mode. Picking a theme turns it off.":
-        "«Segui il sistema» usa Snowflake Light in modalità chiara e Snowflake in modalità scura. Scegliere un tema lo disattiva.",
+    "“Sync with OS” only follows macOS light/dark for the selected theme (e.g. CopyDeck / CopyDeck Light), without changing your palette family.":
+        "«Segui il sistema» applica solo chiaro/scuro di macOS al tema scelto (es. CopyDeck / CopyDeck Light), senza cambiare famiglia di colori.",
     "Animated background": "Sfondo animato",
     "Cancelled": "Annullato",
     "Clear": "Pulisci",

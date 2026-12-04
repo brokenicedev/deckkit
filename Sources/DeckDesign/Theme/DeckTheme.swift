@@ -50,10 +50,51 @@ public struct DeckTheme: Equatable, Identifiable, Sendable {
     /// Soft drop shadow under glass cards; flat themes have none.
     public var cardShadow: Color { glass ? Color.black.opacity(isDark ? 0.35 : 0.10) : .clear }
 
-    public static let all: [DeckTheme] = [.snowflake, .snowflakeLight, .midnight, .daylight, .hackerman, .artisan, .vishal]
+    public static let all: [DeckTheme] = [
+        .copyDeck, .copyDeckLight, .snowflake, .snowflakeLight, .midnight, .daylight, .hackerman, .artisan, .vishal,
+    ]
+
+    /// Families that switch dark/light when “Sync with OS” is on (same preset, not Snowflake-only).
+    public var syncFamily: String {
+        switch name {
+        case "Snowflake Light": return "Snowflake"
+        case "CopyDeck Light": return "CopyDeck"
+        case "Daylight": return "Midnight"
+        default: return name
+        }
+    }
 
     public static func named(_ name: String) -> DeckTheme {
         all.first { $0.name.lowercased() == name.lowercased() } ?? .snowflake
+    }
+
+    /// Picks the dark or light variant for a family key when syncing with macOS appearance.
+    public static func synced(family: String, systemIsDark: Bool) -> DeckTheme {
+        switch family {
+        case "CopyDeck":
+            return systemIsDark ? .copyDeck : .copyDeckLight
+        case "Snowflake":
+            return systemIsDark ? .snowflake : .snowflakeLight
+        case "Midnight":
+            return systemIsDark ? .midnight : .daylight
+        default:
+            return named(family)
+        }
+    }
+
+    /// Whether this card represents the active choice (exact theme or family when syncing).
+    public func matchesSelection(themeName: String, syncWithSystem: Bool) -> Bool {
+        if syncWithSystem, hasSyncPair {
+            return syncFamily == Self.named(themeName).syncFamily
+        }
+        return name.caseInsensitiveCompare(themeName) == .orderedSame
+    }
+
+  private var hasSyncPair: Bool {
+        switch syncFamily {
+        case "CopyDeck", "Snowflake", "Midnight": return true
+        default: return false
+        }
     }
 
     private static func make(_ name: String, dark: Bool, mono: Bool = false, blobs: [String]? = nil,
@@ -86,4 +127,11 @@ public struct DeckTheme: Equatable, Identifiable, Sendable {
                                      ["#ffffff", "#ffffff", "#e6e6e6", "#21201c", "#82827d", "#f72f02", "#dbdad726", "#e6e6e6", "#f2f2f2", "#82827d", "#82827d", "#f72f02", "#ffffff", "#ffe1db"])
     public static let vishal = make("Vishal", dark: false, console: ("#ffffff", "#05038c"),
                                     ["#ffffff", "#ffffff", "#f2f2f2", "#05038c", "#00000066", "#ff8f1f", "#f2f2f266", "#a1a1aa4d", "#f2f2f2", "#847a99", "#847a99", "#ff6a00", "#f2f2f2", "#e0d1f5"])
+    /// Flat dark panel (no glass) — the look CopyDeck used before theme presets from the Deck kit.
+    public static let copyDeck = make("CopyDeck", dark: true, console: ("#1c1c1e", "#f5f5f7"),
+                                      ["#1c1c1e", "#2c2c2e", "#232325", "#f5f5f7", "#98989d", "#f5a30b", "#ffffff14", "#48484a",
+                                       "#ffffff0d", "#aeaeb2", "#636366", "#f5a30b", "#2c2c2e", "#3a3a3c"])
+    public static let copyDeckLight = make("CopyDeck Light", dark: false, console: ("#f2f2f7", "#1c1c1e"),
+                                           ["#f2f2f7", "#e8e8ed", "#ebebef", "#1c1c1e", "#6e6e73", "#d4880a", "#0000000a", "#c7c7cc",
+                                            "#00000008", "#8e8e93", "#aeaeb2", "#d4880a", "#e8e8ed", "#d1d1d6"])
 }

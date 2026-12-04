@@ -9,28 +9,16 @@ public struct ThemeSettingsView: View {
     public var body: some View {
         @Bindable var store = DeckThemeStore.shared
 
-        Form {
-            Section {
-                Toggle(tr("Sync with OS"), isOn: $store.syncWithSystem)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
-                    ForEach(DeckTheme.all) { theme in
-                        ThemeCard(theme: theme, selected: store.theme.name == theme.name)
-                            .onTapGesture { store.select(theme) }
-                            .accessibilityAddTraits(.isButton)
-                            .accessibilityLabel(theme.name)
-                    }
-                }
-                .opacity(store.syncWithSystem ? 0.5 : 1)
-                Toggle(tr("Animated background"), isOn: $store.animatedBackground)
-            } header: {
-                Text(tr("Theme"))
-            } footer: {
-                Text(tr("“Sync with OS” uses Snowflake Light in light mode and Snowflake in dark mode. Picking a theme turns it off."))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+        Toggle(tr("Sync with OS"), isOn: $store.syncWithSystem)
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
+            ForEach(DeckTheme.all) { theme in
+                ThemeCard(theme: theme, selected: store.isThemeSelected(theme))
+                    .onTapGesture { store.select(theme) }
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityLabel(theme.name)
             }
         }
-        .formStyle(.grouped)
+        Toggle(tr("Animated background"), isOn: $store.animatedBackground)
     }
 }
 

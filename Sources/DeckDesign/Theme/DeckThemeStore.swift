@@ -15,10 +15,15 @@ public final class DeckThemeStore {
     public var animatedBackground: Bool { didSet { defaults.set(animatedBackground, forKey: Keys.animated) } }
     public private(set) var systemIsDark: Bool
 
-    /// Snowflake / Snowflake Light follow the OS when syncing; otherwise the picked theme.
+    /// When syncing, keeps the selected family and only follows macOS light/dark (not always Snowflake).
     public var theme: DeckTheme {
-        if syncWithSystem { return systemIsDark ? .snowflake : .snowflakeLight }
+        if syncWithSystem { return DeckTheme.synced(family: themeFamilyKey, systemIsDark: systemIsDark) }
         return DeckTheme.named(themeName)
+    }
+
+    /// Family key persisted when the user picks a theme card (CopyDeck, Snowflake, …).
+    public var themeFamilyKey: String {
+        DeckTheme.named(themeName).syncFamily
     }
 
     private let defaults: UserDefaults
@@ -45,8 +50,11 @@ public final class DeckThemeStore {
     }
 
     public func select(_ theme: DeckTheme) {
-        syncWithSystem = false
-        themeName = theme.name
+        themeName = syncWithSystem ? theme.syncFamily : theme.name
+    }
+
+    public func isThemeSelected(_ theme: DeckTheme) -> Bool {
+        theme.matchesSelection(themeName: themeName, syncWithSystem: syncWithSystem)
     }
 
     private nonisolated static func readSystemIsDark() -> Bool {
