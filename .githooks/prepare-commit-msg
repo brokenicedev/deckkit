@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Strip AI Co-authored-by lines editors/agents may append automatically.
+set -euo pipefail
+
+msg_file=$1
+# $2 = source (message|template|merge|squash|commit), $3 = sha when cherry-pick/amend
+
+tmp=$(mktemp)
+grep -Eiv 'Co-authored-by:.*(claude|anthropic|cursor|composer|openai|grok|copilot)' "$msg_file" >"$tmp" || true
+mv "$tmp" "$msg_file"
+exit 0

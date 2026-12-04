@@ -28,3 +28,9 @@ DeckHelpCommands(appName: "CopyDeck", prepare: { model.prepareGuideForCurrentCon
 swift build
 swift test
 ```
+
+Dopo il clone, attiva gli hook che bloccano attribution AI nei commit:
+
+```sh
+git config core.hooksPath .githooks
+```

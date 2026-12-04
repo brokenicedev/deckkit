@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Reject commit messages that attribute work to AI tools (GitHub counts Co-authored-by).
+set -euo pipefail
+
+msg_file=$1
+msg=$(cat "$msg_file")
+
+if printf '%s' "$msg" | grep -Eiq 'Co-authored-by:.*(claude|anthropic|cursor|composer|openai|grok|copilot)'; then
+  echo "commit-msg: remove AI Co-authored-by trailers from the commit message." >&2
+  echo "DeckKit commits must list only human authors." >&2
+  exit 1
+fi
+
+if printf '%s' "$msg" | grep -Eiq 'generated with (claude|cursor)'; then
+  echo "commit-msg: remove “Generated with …” AI attribution from the commit message." >&2
+  exit 1
+fi
+
+exit 0

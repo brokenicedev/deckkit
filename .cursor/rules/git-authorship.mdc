@@ -1,0 +1,15 @@
+---
+description: Git commits must credit humans only, never AI tools
+alwaysApply: true
+---
+
+# Git authorship (DeckKit)
+
+When creating git commits in this repository:
+
+- Use the **human** `user.name` / `user.email` from local git config (never Claude, Cursor, Composer, Copilot, or Anthropic identities).
+- Do **not** add `Co-authored-by:` trailers for AI tools.
+- Do **not** add “Generated with Claude Code” / “Generated with Cursor” lines to commit messages.
+- If the user asks you to commit, run commits yourself only with their configured author; hooks in `.githooks/` enforce this.
+
+Human contributors for this repo: **francesco** (`francesco.gobbi@brokenice.it`), **luca becchetti** (`luca.becchetti@brokenice.it`).
