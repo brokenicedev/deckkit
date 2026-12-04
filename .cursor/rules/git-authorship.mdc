@@ -13,4 +13,4 @@ When creating git commits in this repository:
 - If the user asks you to commit, run commits yourself only with their configured author; hooks in `.githooks/` enforce this.
 - Do **not** add a `.mailmap` that remaps AI identities to a single human — this repo has multiple contributors; fix bad history with `commit --amend` / rebase instead.
 
-Human contributors: **francesco** (`francesco.gobbi@brokenice.it`), **luca becchetti** (`luca.becchetti@brokenice.it`). Each person’s commits must keep **their** git identity.
+Human contributors: **francesco** (GitHub: `gobbi03.fg@gmail.com`; `francesco.gobbi@brokenice.it` è per Bitbucket/lavoro — per attribuzione GitHub su `brokenicedev/*` preferire la Gmail verificata), **luca becchetti** (`luca.becchetti@brokenice.it`). Each person’s commits must keep **their** chosen identity, not AI tools.
