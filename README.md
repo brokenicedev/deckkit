@@ -34,3 +34,5 @@ Dopo il clone, attiva gli hook che bloccano attribution AI nei commit:
 ```sh
 git config core.hooksPath .githooks
 ```
+
+**Contributor su GitHub:** il grafico collega i commit all’account solo se l’email dell’autore (`git config user.email`) è **verificata** nelle impostazioni GitHub. Se i commit sono tuoi ma non compari tra i contributor, aggiungi e verifica `francesco.gobbi@brokenice.it` (o l’email che usi in git). Essere o non essere membro dell’organizzazione `brokenicedev` è un discorso separato (permessi / home org), non sostituisce il collegamento email.

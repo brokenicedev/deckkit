@@ -11,5 +11,6 @@ When creating git commits in this repository:
 - Do **not** add `Co-authored-by:` trailers for AI tools.
 - Do **not** add “Generated with Claude Code” / “Generated with Cursor” lines to commit messages.
 - If the user asks you to commit, run commits yourself only with their configured author; hooks in `.githooks/` enforce this.
+- Do **not** add a `.mailmap` that remaps AI identities to a single human — this repo has multiple contributors; fix bad history with `commit --amend` / rebase instead.
 
-Human contributors for this repo: **francesco** (`francesco.gobbi@brokenice.it`), **luca becchetti** (`luca.becchetti@brokenice.it`).
+Human contributors: **francesco** (`francesco.gobbi@brokenice.it`), **luca becchetti** (`luca.becchetti@brokenice.it`). Each person’s commits must keep **their** git identity.
